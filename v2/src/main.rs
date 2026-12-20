@@ -7,6 +7,7 @@ fn main() {
     println!("~~~~~~~~~~~~~~~~~~~~~~~~~");
 
     let mut races = 0;
+    let mut best = 0.0;
     loop {
         println!("Please input your distance");
         let mut distance = String::new();
@@ -19,7 +20,7 @@ fn main() {
         };
         let real = [25, 50, 100, 200, 400, 800, 1500];
         if !real.contains(&distance) {
-            println!("Coach ferris 🦀 says that's not a real distance");
+            println!("📣📋 Coach Ferris 🦀 says that's not a real distance");
             continue;
         }
         println!();
@@ -38,7 +39,6 @@ fn main() {
 
             let event = format!("{distance} {stroke}");
 
-            println!();
             if stroke == "breaststroke"
                 || stroke == "brst"
                 || stroke == "breast"
@@ -143,6 +143,7 @@ fn main() {
             println!("Go back home and try again😣🐌, your time was {time_text}.");
         }
         if time < pb {
+            best = time;
             println!(
                 "You broke your PB, your time was {time_text} and you beat your old pb by {mins}:{secs:05.2} 💯🎉"
             );
@@ -163,12 +164,13 @@ fn main() {
         println!();
         println!("-------------");
         println!("Report Card for race number {races} by Coach Ferris 🦀");
-        println!("event: {event}");
-        println!("pb: {pb_text}");
-        println!("time: {time_text}");
-        println!("result: {result}");
-        println!("speed-swing: {percent:.2}%");
-        println!("pace per 25: {pace:.2}s");
+        println!("🏊 Event: {event}");
+        println!("⭐ Pb: {pb_text}");
+        println!("⏱️ Time: {time_text}");
+        println!("📊 Result: {result}");
+        println!("⚡ Speed-swing: {percent:.2}%");
+        println!("🐬 Pace per 25: {pace:.2}s");
+        println!("🏅 Best this session: {best:.2}s ");
         println!("-------------");
         println!();
 
