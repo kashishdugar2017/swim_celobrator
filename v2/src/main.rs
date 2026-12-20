@@ -170,7 +170,11 @@ fn main() {
         println!("📊 Result: {result}");
         println!("⚡ Speed-swing: {percent:.2}%");
         println!("🐬 Pace per 25: {pace:.2}s");
-        println!("🏅 Best this session: {best:.2}s ");
+        if best == 0.0 {
+            println!("🏅 Best this session: none yet");
+        } else {
+            println!("🏅 Best this session: {best:.2}s ");
+        }
         println!("-------------");
         println!();
 
