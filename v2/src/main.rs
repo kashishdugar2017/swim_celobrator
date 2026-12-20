@@ -3,85 +3,102 @@ use std::io;
 fn main() {
     println!("~~~~~~~~~~~~~~~~~~~~~~~~~");
     println!("Swim Celebrator 🏊 🌊 🏆");
+    println!("Hi, by Coach Ferris 🦀");
     println!("~~~~~~~~~~~~~~~~~~~~~~~~~");
+
+    let mut races = 0;
     loop {
-        println!("---------------------------------");
         println!("Please input your distance");
         let mut distance = String::new();
         io::stdin()
             .read_line(&mut distance)
             .expect("Failed to read line");
-        let distance: String = match distance.trim().parse() {
+        let distance: u32 = match distance.trim().parse() {
             Ok(num) => num,
             Err(_) => continue,
         };
-
-        println!();
-        println!("Please input your stroke (breaststroke/freestyle/backstroke/butterfly/IM)");
-        let mut stroke = String::new();
-        io::stdin()
-            .read_line(&mut stroke)
-            .expect("Failed to read line");
-        let stroke: String = match stroke.trim().parse() {
-            Ok(num) => num,
-            Err(_) => continue,
-        };
-        let stroke: String = stroke.to_lowercase();
-        println!();
-        println!("Your event is {distance} {stroke}");
-
-        let event = distance.clone() + " " + &stroke;
-
-        println!();
-        if stroke == "breaststroke"
-            || stroke == "brst"
-            || stroke == "breast"
-            || stroke == "breastroke"
-        {
-            println!(
-                "📣📋 Coach Ferris 🦀 says: 🐸Kick hard. explosive pull breaststroke is all about the timing pull.kick.glide"
-            );
-        } else if stroke == "backstroke" || stroke == "back" {
-            println!(
-                "📣📋 Coach Ferris 🦀 says: 🔙Kick short and snappy. powerful pull. head steady. max effort "
-            );
-        } else if stroke == "freestyle" || stroke == "free" {
-            println!(
-                "📣📋 Coach Ferris 🦀 says: ⚡ Kick mad, fast, short and snappy. powerful pull. head steady. don't breathe"
-            );
-        } else if stroke == "butterfly" || stroke == "fly" {
-            println!(
-                "📣📋 Coach Ferris 🦀 says: 🦋 Kick from your chest. long breakout. rhythmic pull. steady breathing pattern"
-            );
-        } else if stroke == "im" || stroke == "individual medley" {
-            println!(
-                "📣📋Coach Ferris 🦀 says: 🔄️ Rhythmic fly. steady back. powerful breast. explosive free"
-            );
-        } else {
-            println!("📣📋Coach Ferris 🦀 says: That's not a stroke that exists!");
-            break;
+        let real = [25, 50, 100, 200, 400, 800, 1500];
+        if !real.contains(&distance) {
+            println!("Coach ferris 🦀 says that's not a real distance");
+            continue;
         }
         println!();
-        println!("Please input your PB");
-        let mut pb = String::new();
-        io::stdin().read_line(&mut pb).expect("Failed to read line");
-        let pb_text = pb.trim();
-        let pb: f32 = if pb_text.contains(":") {
-            let pb_parts: Vec<&str> = pb_text.split(':').collect();
-            let pb_mins: f32 = match pb_parts[0].parse() {
+        let event = loop {
+            println!("Please input your stroke (breaststroke/freestyle/backstroke/butterfly/IM)");
+            let mut stroke = String::new();
+            io::stdin()
+                .read_line(&mut stroke)
+                .expect("Failed to read line");
+            let stroke: String = match stroke.trim().parse() {
                 Ok(num) => num,
                 Err(_) => continue,
             };
-            let pb_secs: f32 = match pb_parts[1].parse() {
-                Ok(num) => num,
-                Err(_) => continue,
-            };
-            pb_mins * 60.0 + pb_secs
-        } else {
-            match pb.trim().parse() {
-                Ok(num) => num,
-                Err(_) => continue,
+            let stroke: String = stroke.to_lowercase();
+            println!();
+
+            let event = format!("{distance} {stroke}");
+
+            println!();
+            if stroke == "breaststroke"
+                || stroke == "brst"
+                || stroke == "breast"
+                || stroke == "breastroke"
+            {
+                println!(
+                    "📣📋 Coach Ferris 🦀 says: 🐸Kick hard. explosive pull breaststroke is all about the timing pull.kick.glide"
+                );
+                break event;
+            } else if stroke == "backstroke" || stroke == "back" {
+                println!(
+                    "📣📋 Coach Ferris 🦀 says: 🔙Kick short and snappy. powerful pull. head steady. max effort "
+                );
+                break event;
+            } else if stroke == "freestyle" || stroke == "free" {
+                println!(
+                    "📣📋 Coach Ferris 🦀 says: ⚡ Kick mad, fast, short and snappy. powerful pull. head steady. don't breathe"
+                );
+                break event;
+            } else if stroke == "butterfly" || stroke == "fly" {
+                println!(
+                    "📣📋 Coach Ferris 🦀 says: 🦋 Kick from your chest. long breakout. rhythmic pull. steady breathing pattern"
+                );
+                break event;
+            } else if stroke == "im" || stroke == "individual medley" {
+                println!(
+                    "📣📋 Coach Ferris 🦀 says: 🔄️ Rhythmic fly. steady back. powerful breast. explosive free"
+                );
+                break event;
+            } else {
+                println!("📣📋 Coach Ferris 🦀 says: That's not a stroke that exists!");
+                println!("{}", "=".repeat(100));
+                continue;
             }
+        };
+        println!("Your event is {event}");
+        println!();
+        let (pb_text, pb) = loop {
+            println!("Please input your PB");
+            let mut pb = String::new();
+            io::stdin().read_line(&mut pb).expect("Failed to read line");
+            let pb_text = pb.trim().to_string();
+            let pb: f32 = if pb_text.contains(":") {
+                let pb_parts: Vec<&str> = pb_text.split(':').collect();
+                let pb_mins: f32 = match pb_parts[0].parse() {
+                    Ok(num) => num,
+                    Err(_) => continue,
+                };
+                let pb_secs: f32 = match pb_parts[1].parse() {
+                    Ok(num) => num,
+                    Err(_) => continue,
+                };
+                pb_mins * 60.0 + pb_secs
+            } else {
+                match pb.trim().parse() {
+                    Ok(num) => num,
+                    Err(_) => continue,
+                }
+            };
+            break (pb_text, pb);
         };
         println!();
         println!("Your PB for {event} is {pb_text}");
@@ -112,6 +129,10 @@ fn main() {
             }
         };
 
+        let diff = pb - time;
+        let gap = diff.abs();
+        let mins = (gap / 60.0) as u32;
+        let secs = gap - (mins as f32 * 60.0);
         println!();
         if time == pb {
             println!(
@@ -122,9 +143,8 @@ fn main() {
             println!("Go back home and try again😣🐌, your time was {time_text}.");
         }
         if time < pb {
-            let diff = pb - time;
             println!(
-                "You broke your PB, your time was {time_text} and you beat your old pb by {diff:.2} seconds💯🎉"
+                "You broke your PB, your time was {time_text} and you beat your old pb by {mins}:{secs:05.2} 💯🎉"
             );
         }
 
@@ -135,12 +155,20 @@ fn main() {
         } else {
             "New PB! 🥇"
         };
+        let percent = diff / pb * 100.0;
+
+        let lengths = distance as f32 / 25.0;
+        let pace = time / lengths;
+        races += 1;
         println!();
         println!("-------------");
+        println!("Report Card for race number {races} by Coach Ferris 🦀");
         println!("event: {event}");
         println!("pb: {pb_text}");
         println!("time: {time_text}");
         println!("result: {result}");
+        println!("speed-swing: {percent:.2}%");
+        println!("pace per 25: {pace:.2}s");
         println!("-------------");
         println!();
 
@@ -155,12 +183,13 @@ fn main() {
         };
         let repeat: String = repeat.to_lowercase();
 
-        println!("-----------------------------------------");
         if repeat == "yes" {
             println!("🏊🏊 Let's do it again");
+            println!("{}", "=".repeat(100));
             continue;
         } else {
             println!("👋 Bye race well!");
+            println!("{}", "=".repeat(100));
             break;
         }
     }
