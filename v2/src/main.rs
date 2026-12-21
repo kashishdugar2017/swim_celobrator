@@ -9,11 +9,12 @@ fn main() {
     let mut races = 0;
     let mut best = 0.0;
     loop {
-        println!("Please input your distance");
+        println!("➡️ Please input your distance");
         let mut distance = String::new();
         io::stdin()
             .read_line(&mut distance)
             .expect("Failed to read line");
+        is_quit(&distance);
         let distance: u32 = match distance.trim().parse() {
             Ok(num) => num,
             Err(_) => continue,
@@ -25,11 +26,14 @@ fn main() {
         }
         println!();
         let event = loop {
-            println!("Please input your stroke (breaststroke/freestyle/backstroke/butterfly/IM)");
+            println!(
+                "🏊 Please input your stroke (breaststroke/freestyle/backstroke/butterfly/IM)"
+            );
             let mut stroke = String::new();
             io::stdin()
                 .read_line(&mut stroke)
                 .expect("Failed to read line");
+            is_quit(&stroke);
             let stroke: String = match stroke.trim().parse() {
                 Ok(num) => num,
                 Err(_) => continue,
@@ -44,26 +48,36 @@ fn main() {
                 || stroke == "breast"
                 || stroke == "breastroke"
             {
+                println!("🏊 Your event is {event}");
+                println!();
                 println!(
                     "📣📋 Coach Ferris 🦀 says: 🐸Kick hard. explosive pull breaststroke is all about the timing pull.kick.glide"
                 );
                 break event;
             } else if stroke == "backstroke" || stroke == "back" {
+                println!("🏊 Your event is {event}");
+                println!();
                 println!(
                     "📣📋 Coach Ferris 🦀 says: 🔙Kick short and snappy. powerful pull. head steady. max effort "
                 );
                 break event;
             } else if stroke == "freestyle" || stroke == "free" {
+                println!("🏊 Your event is {event}");
+                println!();
                 println!(
                     "📣📋 Coach Ferris 🦀 says: ⚡ Kick mad, fast, short and snappy. powerful pull. head steady. don't breathe"
                 );
                 break event;
             } else if stroke == "butterfly" || stroke == "fly" {
+                println!("🏊 Your event is {event}");
+                println!();
                 println!(
                     "📣📋 Coach Ferris 🦀 says: 🦋 Kick from your chest. long breakout. rhythmic pull. steady breathing pattern"
                 );
                 break event;
             } else if stroke == "im" || stroke == "individual medley" {
+                println!("🏊 Your event is {event}");
+                println!();
                 println!(
                     "📣📋 Coach Ferris 🦀 says: 🔄️ Rhythmic fly. steady back. powerful breast. explosive free"
                 );
@@ -74,12 +88,12 @@ fn main() {
                 continue;
             }
         };
-        println!("Your event is {event}");
-        println!();
         let (pb_text, pb) = loop {
-            println!("Please input your PB");
+            println!();
+            println!("💯 Please input your PB");
             let mut pb = String::new();
             io::stdin().read_line(&mut pb).expect("Failed to read line");
+            is_quit(&pb);
             let pb_text = pb.trim().to_string();
             let pb: f32 = if pb_text.contains(":") {
                 let pb_parts: Vec<&str> = pb_text.split(':').collect();
@@ -98,34 +112,45 @@ fn main() {
                     Err(_) => continue,
                 }
             };
-            break (pb_text, pb);
+            if pb <= 0.0 {
+                continue;
+            } else {
+                break (pb_text, pb);
+            }
         };
         println!();
-        println!("Your PB for {event} is {pb_text}");
+        println!("💯 Your PB for {event} is {pb_text}");
 
-        println!();
-        println!("Please input your time at the race");
-        let mut time = String::new();
-        io::stdin()
-            .read_line(&mut time)
-            .expect("Failed to read line");
-
-        let time_text = time.trim();
-        let time: f32 = if time_text.contains(":") {
-            let time_parts: Vec<&str> = time_text.split(':').collect();
-            let time_mins: f32 = match time_parts[0].parse() {
-                Ok(num) => num,
-                Err(_) => continue,
+        let (time_text, time) = loop {
+            println!();
+            println!("⏱️ Please input your time at the race");
+            let mut time = String::new();
+            io::stdin()
+                .read_line(&mut time)
+                .expect("Failed to read line");
+            is_quit(&time);
+            let time_text = time.trim().to_string();
+            let time: f32 = if time_text.contains(":") {
+                let time_parts: Vec<&str> = time_text.split(':').collect();
+                let time_mins: f32 = match time_parts[0].parse() {
+                    Ok(num) => num,
+                    Err(_) => continue,
+                };
+                let time_secs: f32 = match time_parts[1].parse() {
+                    Ok(num) => num,
+                    Err(_) => continue,
+                };
+                time_mins * 60.0 + time_secs
+            } else {
+                match time.trim().parse() {
+                    Ok(num) => num,
+                    Err(_) => continue,
+                }
             };
-            let time_secs: f32 = match time_parts[1].parse() {
-                Ok(num) => num,
-                Err(_) => continue,
-            };
-            time_mins * 60.0 + time_secs
-        } else {
-            match time.trim().parse() {
-                Ok(num) => num,
-                Err(_) => continue,
+            if time <= 0.0 {
+                continue;
+            } else {
+                break (time_text, time);
             }
         };
 
@@ -133,14 +158,17 @@ fn main() {
         let gap = diff.abs();
         let mins = (gap / 60.0) as u32;
         let secs = gap - (mins as f32 * 60.0);
+        let slow = time - pb;
         println!();
         if time == pb {
             println!(
-                "Congrats, try a teeny bit harder next time to smash your pb😊🤏, your time was {time_text}."
+                "Congrats, try a teeny bit harder next time to smash your pb you were exactly on you pb 😊🤏, your time was {time_text}."
             );
         }
         if time > pb {
-            println!("Go back home and try again😣🐌, your time was {time_text}.");
+            println!(
+                "Go back home and try again 😣🐌, your time was {time_text} you were slower by {slow} seconds."
+            );
         }
         if time < pb {
             best = time;
@@ -183,6 +211,7 @@ fn main() {
         io::stdin()
             .read_line(&mut repeat)
             .expect("Failed to read line");
+        is_quit(&repeat);
         let repeat: String = match repeat.trim().parse() {
             Ok(num) => num,
             Err(_) => continue,
@@ -190,13 +219,20 @@ fn main() {
         let repeat: String = repeat.to_lowercase();
 
         if repeat == "yes" {
-            println!("🏊🏊 Let's do it again");
+            println!("🏊🏊 Let's do it again 🦀");
             println!("{}", "=".repeat(100));
             continue;
         } else {
-            println!("👋 Bye race well!");
+            println!("👋🦀 Bye race well!");
             println!("{}", "=".repeat(100));
             break;
         }
+    }
+}
+
+fn is_quit(text: &str) {
+    if text.trim().to_lowercase() == "q" {
+        println!("👋🦀 Bye race well!");
+        std::process::exit(0);
     }
 }
