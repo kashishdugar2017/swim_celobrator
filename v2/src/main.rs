@@ -108,7 +108,7 @@ fn main() {
                 };
                 if pb_secs >= 60.0 {
                     println!();
-                    println!("Coach Ferris 🦀 says a minite only has 60 seconds.");
+                    println!("📣📋 Coach Ferris 🦀 says a minute only has 60 seconds.");
                     continue;
                 }
                 pb_mins * 60.0 + pb_secs
@@ -119,7 +119,7 @@ fn main() {
                 }
             };
             if pb <= 0.0 {
-                println!("Coach Ferris 🦀 says 0 is an imposible time");
+                println!("📣📋 Coach Ferris 🦀 says 0 is an impossible time");
                 continue;
             } else {
                 break (pb_text, pb);
@@ -226,7 +226,7 @@ fn main() {
         } else {
             println!("🏅 Best this session: {best:.2}s ");
         }
-        println!("Medal: {medal}");
+        println!("🏅 Medal: {medal}");
         println!("Medals Meaning: 🥇 over 3% faster · 🥈 over 1% faster · 🥉 any new PB");
         println!("-------------");
         println!();
@@ -254,6 +254,7 @@ fn main() {
                 break;
             } else {
                 println!("👋🦀 Bye race well!");
+                println!("{}", "=".repeat(100));
                 break;
             }
         }
