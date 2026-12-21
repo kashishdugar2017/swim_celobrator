@@ -3,11 +3,12 @@ use std::io;
 fn main() {
     println!("~~~~~~~~~~~~~~~~~~~~~~~~~");
     println!("Swim Celebrator 🏊 🌊 🏆");
-    println!("Hi, by Coach Ferris 🦀");
+    println!("Hi, by Coach Ferris (Type q to quit) 🦀");
     println!("~~~~~~~~~~~~~~~~~~~~~~~~~");
 
     let mut races = 0;
     let mut best = 0.0;
+    let mut pb_break = 0;
     loop {
         println!("➡️ Please input your distance");
         let mut distance = String::new();
@@ -41,7 +42,7 @@ fn main() {
             let stroke: String = stroke.to_lowercase();
             println!();
 
-            let event = format!("{distance} {stroke}");
+            let event = format!("{distance}m {stroke}");
 
             if stroke == "breaststroke"
                 || stroke == "brst"
@@ -105,6 +106,11 @@ fn main() {
                     Ok(num) => num,
                     Err(_) => continue,
                 };
+                if pb_secs >= 60.0 {
+                    println!();
+                    println!("Coach Ferris 🦀 says a minite only has 60 seconds.");
+                    continue;
+                }
                 pb_mins * 60.0 + pb_secs
             } else {
                 match pb.trim().parse() {
@@ -113,6 +119,7 @@ fn main() {
                 }
             };
             if pb <= 0.0 {
+                println!("Coach Ferris 🦀 says 0 is an imposible time");
                 continue;
             } else {
                 break (pb_text, pb);
@@ -140,6 +147,11 @@ fn main() {
                     Ok(num) => num,
                     Err(_) => continue,
                 };
+                if time_secs >= 60.0 {
+                    println!();
+                    println!("Coach Ferris 🦀 says a minite only has 60 seconds.");
+                    continue;
+                }
                 time_mins * 60.0 + time_secs
             } else {
                 match time.trim().parse() {
@@ -148,6 +160,7 @@ fn main() {
                 }
             };
             if time <= 0.0 {
+                println!("Coach Ferris 🦀 says 0 is an imposible time");
                 continue;
             } else {
                 break (time_text, time);
@@ -158,7 +171,6 @@ fn main() {
         let gap = diff.abs();
         let mins = (gap / 60.0) as u32;
         let secs = gap - (mins as f32 * 60.0);
-        let slow = time - pb;
         println!();
         if time == pb {
             println!(
@@ -167,7 +179,7 @@ fn main() {
         }
         if time > pb {
             println!(
-                "Go back home and try again 😣🐌, your time was {time_text} you were slower by {slow} seconds."
+                "Go back home and try again 😣🐌, your time was {time_text} you were slower by {mins}:{secs:05.2}"
             );
         }
         if time < pb {
@@ -182,9 +194,19 @@ fn main() {
         } else if pb < time {
             "Slower 🐢"
         } else {
+            pb_break += 1;
             "New PB! 🥇"
         };
         let percent = diff / pb * 100.0;
+        let medal = if percent > 3.0 {
+            "🥇 Gold"
+        } else if percent > 1.0 {
+            "🥈 Silver"
+        } else if percent > 0.0 {
+            "🥉 Bronze"
+        } else {
+            "No medal this time"
+        };
 
         let lengths = distance as f32 / 25.0;
         let pace = time / lengths;
@@ -193,16 +215,19 @@ fn main() {
         println!("-------------");
         println!("Report Card for race number {races} by Coach Ferris 🦀");
         println!("🏊 Event: {event}");
-        println!("⭐ Pb: {pb_text}");
+        println!("⭐ PB: {pb_text}");
         println!("⏱️ Time: {time_text}");
         println!("📊 Result: {result}");
         println!("⚡ Speed-swing: {percent:.2}%");
         println!("🐬 Pace per 25: {pace:.2}s");
+        println!("🎉 Pbs broken so far across all races this run: {pb_break}");
         if best == 0.0 {
             println!("🏅 Best this session: none yet");
         } else {
             println!("🏅 Best this session: {best:.2}s ");
         }
+        println!("Medal: {medal}");
+        println!("Medals Meaning: 🥇 over 3% faster · 🥈 over 1% faster · 🥉 any new PB");
         println!("-------------");
         println!();
 
@@ -218,14 +243,19 @@ fn main() {
         };
         let repeat: String = repeat.to_lowercase();
 
-        if repeat == "yes" {
+        if repeat == "yes" || repeat == "y" {
             println!("🏊🏊 Let's do it again 🦀");
             println!("{}", "=".repeat(100));
             continue;
         } else {
-            println!("👋🦀 Bye race well!");
-            println!("{}", "=".repeat(100));
-            break;
+            if pb_break > 0 {
+                println!("Bye, Bye 👋🦀 PB-Hunter");
+                println!("{}", "=".repeat(100));
+                break;
+            } else {
+                println!("👋🦀 Bye race well!");
+                break;
+            }
         }
     }
 }
