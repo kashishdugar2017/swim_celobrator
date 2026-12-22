@@ -1,10 +1,13 @@
 use std::io;
+use std::{thread, time};
 
 fn main() {
+    let one_sec = time::Duration::from_secs(1);
     println!("~~~~~~~~~~~~~~~~~~~~~~~~~");
     println!("Swim Celebrator 🏊 🌊 🏆");
     println!("Hi, by Coach Ferris (Type q to quit) 🦀");
     println!("~~~~~~~~~~~~~~~~~~~~~~~~~");
+    println!("Hi, Why did the crab never share his PB? - He's shellfish! 🦀");
 
     let mut races = 0;
     let mut best = 0.0;
@@ -14,7 +17,7 @@ fn main() {
         let mut distance = String::new();
         io::stdin()
             .read_line(&mut distance)
-            .expect("Failed to read line");
+            .expect("OOPS🦀! Failed to read line");
         is_quit(&distance);
         let distance: u32 = match distance.trim().parse() {
             Ok(num) => num,
@@ -33,7 +36,7 @@ fn main() {
             let mut stroke = String::new();
             io::stdin()
                 .read_line(&mut stroke)
-                .expect("Failed to read line");
+                .expect("OOPS🦀! Failed to read line");
             is_quit(&stroke);
             let stroke: String = match stroke.trim().parse() {
                 Ok(num) => num,
@@ -93,7 +96,9 @@ fn main() {
             println!();
             println!("💯 Please input your PB");
             let mut pb = String::new();
-            io::stdin().read_line(&mut pb).expect("Failed to read line");
+            io::stdin()
+                .read_line(&mut pb)
+                .expect("OOPS🦀! Failed to read line");
             is_quit(&pb);
             let pb_text = pb.trim().to_string();
             let pb: f32 = if pb_text.contains(":") {
@@ -134,7 +139,7 @@ fn main() {
             let mut time = String::new();
             io::stdin()
                 .read_line(&mut time)
-                .expect("Failed to read line");
+                .expect("OOPS🦀! Failed to read line");
             is_quit(&time);
             let time_text = time.trim().to_string();
             let time: f32 = if time_text.contains(":") {
@@ -212,6 +217,13 @@ fn main() {
         let pace = time / lengths;
         races += 1;
         println!();
+        println!("3");
+        thread::sleep(one_sec);
+        println!("2");
+        thread::sleep(one_sec);
+        println!("1");
+        thread::sleep(one_sec);
+        println!();
         println!("-------------");
         println!("Report Card for race number {races} by Coach Ferris 🦀");
         println!("🏊 Event: {event}");
@@ -235,7 +247,7 @@ fn main() {
         let mut repeat = String::new();
         io::stdin()
             .read_line(&mut repeat)
-            .expect("Failed to read line");
+            .expect("OOPS🦀! Failed to read line");
         is_quit(&repeat);
         let repeat: String = match repeat.trim().parse() {
             Ok(num) => num,
