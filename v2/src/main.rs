@@ -8,6 +8,7 @@ fn main() {
     println!("Hi, by Coach Ferris (Type q to quit) 🦀");
     println!("~~~~~~~~~~~~~~~~~~~~~~~~~");
     println!("Hi, Why did the crab never share his PB? - He's shellfish! 🦀");
+    println!();
 
     let mut races = 0;
     let mut best = 0.0;
@@ -120,14 +121,19 @@ fn main() {
             } else {
                 match pb.trim().parse() {
                     Ok(num) => num,
-                    Err(_) => continue,
+                    Err(_) => {
+                        println!();
+                        println!("📣📋 Coach Ferris 🦀 says That's not a number!");
+                        continue;
+                    }
                 }
             };
-            if pb <= 0.0 {
-                println!("📣📋 Coach Ferris 🦀 says 0 is an impossible time");
-                continue;
-            } else {
+            if pb.is_finite() && pb > 0.0 {
                 break (pb_text, pb);
+            } else {
+                println!();
+                println!("📣📋 Coach Ferris 🦀 says that is an impossible time");
+                continue;
             }
         };
         println!();
@@ -154,21 +160,26 @@ fn main() {
                 };
                 if time_secs >= 60.0 {
                     println!();
-                    println!("Coach Ferris 🦀 says a minite only has 60 seconds.");
+                    println!("📣📋 Coach Ferris 🦀 says a minite only has 60 seconds.");
                     continue;
                 }
                 time_mins * 60.0 + time_secs
             } else {
                 match time.trim().parse() {
                     Ok(num) => num,
-                    Err(_) => continue,
+                    Err(_) => {
+                        println!();
+                        println!("📣📋 Coach Ferris 🦀 says That's not a number!");
+                        continue;
+                    }
                 }
             };
-            if time <= 0.0 {
-                println!("Coach Ferris 🦀 says 0 is an imposible time");
-                continue;
-            } else {
+            if time.is_finite() && time > 0.0 {
                 break (time_text, time);
+            } else {
+                println!();
+                println!("📣📋 Coach Ferris 🦀 says that is an imposible time");
+                continue;
             }
         };
 
